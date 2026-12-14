@@ -4,5 +4,5 @@
   "platform": "darwin",
   "arch": "arm64",
   "binary": "bin/cc-connect",
-  "sha256": "8eec3fd759d4be9cc1938f7983ddea4001ae26b2f5f6a0afe18f471f66735a26"
+  "sha256": "46a225b0e4191a25c12a883ca34907cb8f90a6f59de6dbd62a748999367d6ea6"
 }
