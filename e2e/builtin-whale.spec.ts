@@ -47,7 +47,13 @@ test.describe('built-in whale widget', () => {
       // The whale must stay above the app root (lowering z-index hides it and
       // makes clicks pass through) and use the saved scale, not a fixed one.
       expect(await page.locator('.dshwv-root').evaluate(el => getComputedStyle(el).zIndex)).toBe('9999')
-      expect(await page.locator('.dshwv-root').evaluate(el => getComputedStyle(el).getPropertyValue('--dshw-scale').trim())).toBe('0.6')
+      // The saved scale arrives through the plugin's /dsh-whale/size.json read,
+      // which can land after the widget's first paint (observed on Windows
+      // CI); wait for the applied value instead of racing its fetch.
+      await expect.poll(
+        () => page.locator('.dshwv-root').evaluate(el => getComputedStyle(el).getPropertyValue('--dshw-scale').trim()),
+        { timeout: 30_000 },
+      ).toBe('0.6')
       await page.locator('.dshwv-img').click()
       await expect(page.locator('.dshwv-menu')).toBeVisible()
       await page.keyboard.press('Escape')
