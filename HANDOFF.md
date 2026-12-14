@@ -1,6 +1,6 @@
 # HANDOFF — 运维核心
 
-> 更新于 2026-11-04。产品架构见 `docs/ARCHITECTURE.md`；
+> 更新于 2026-12-15。产品架构见 `docs/ARCHITECTURE.md`；
 > 决策记录见 `docs/decisions/`。本文是运维事实的唯一来源。
 
 ## 一、当前状态
@@ -9,13 +9,13 @@
 |---|---|
 | 官网 | ✅ <https://dsh-desktop.com>（国内解析已钉健康 Vercel 段 64.29.17.x；打不开时直接用 [GitHub Releases](https://github.com/citrusli2026/dsh-desktop/releases) / [GitCode Releases](https://gitcode.com/citrusli2026/dsh-desktop/releases)；`*.vercel.app` 备用域名在国内不可达已弃用引导，2026-09-21 实测） |
 | 产品定位 | ✅ 可靠的 Electron 壳 + 开箱即用支持；不做 Agent 工作台；签名/公证待使用量与反馈后评估（ADR 0030） |
-| 最新代码基线 | `0.2.2-alpha.3.shell.0`（内核跃迁 `0.2.2-alpha.2 → 0.2.2-alpha.3`、桌面工具菜单单行化），GitHub 与 GitCode 均已交付（tag `79350c6`），见 §106 |
-| 已发布 | ✅ GitHub 正式版 `0.2.2-alpha.3.shell.0`（10 资产，`prerelease=false`，`releases/latest` 已指向它）＋ GitCode release（八资产 8/8，amd64 deb 全量回读 SHA-256 `d5987ac3…` 一致）；`v0.2.2-alpha.2.shell.0` 为上一版 |
-| 本地门禁 | ✅ `pnpm verify`（typecheck、全部单测与覆盖率、`site:check`、build）与 `bootstrap`（`audit-harness-peers: closure satisfied`）通过；LAN 2/2、市场离线 1/1、市场真实 2/2；`dist:dir`（shell.0）后 packaged smoke、Harness-UI smoke 通过；打包 `desktop-ui-review` 截图复核菜单单行；见 §106 |
-| 核心发布 | ✅ Release `41780125650` / tag `79350c6`，verify + 四平台 build + publish success，十文件与来源证明通过（§106）；主分支 CI `41780097394` success |
-| 官网数据 | ✅ 镜像完成后本地重生成（`GH_CLI=1 gen-site-data`）：`v0.2.2-alpha.3.shell.0`、八资产 `gitcode_ok=true`、下载快照带 GitHub+GitCode 徽标；site-refresh bot `41788872016`（`f5adfe4`）已先跑通 changelog 与下载页（§106） |
-| 国内镜像 | ✅ GitCode release `66485` / tag `79350c6`（`--status unset`）；八资产匿名 8/8；amd64 deb 全量 236,752,816 B，SHA-256 `d5987ac3…` 与官方 `.sha256` 一致（§106） |
-| 实时下载统计 | GitHub 安装快照 9718（mac 1106 / Windows 7390 / Linux 1222），91 版本（2026-10-30T00:47Z 生成）；两种统计不混用 |
+| 最新代码基线 | `0.3.0-rc.2.shell.0`（内核跃迁 `0.2.2-rc.3 → 0.3.0-rc.2`、内置 Node 24.24.0、浮窗二轮紧凑化、官网刷新），GitHub 与 GitCode 均已交付（tag `7c6e888`），见 §108 |
+| 已发布 | ✅ GitHub 正式版 `0.3.0-rc.2.shell.0`（10 资产，`prerelease=false`，`releases/latest` 已指向它）＋ GitCode release（八资产 8/8，amd64 deb 全量回读 SHA-256 `4515d2bd…` 一致）；`v0.2.2-rc.3.shell.0` 为上一版 |
+| 本地门禁 | ✅ `pnpm run verify`（typecheck、546 个单测与覆盖率、`site:check`、build）与 `bootstrap`（`audit-harness-peers: closure satisfied`）通过；LAN 2/2、市场离线 1/1、市场真实 2/2、全量源码 E2E 41 passed/15 skipped、打包 @smoke 29 passed/1 skipped、浮窗密度 2/2、桌面 UI review 6/6；`check-site-ui` 10/10；`dist:dir` 后 packaged smoke、Harness-UI smoke 通过；见 §108 |
+| 核心发布 | ✅ Release `49341090131`（attempt 2）/ tag `7c6e8885f5611336ae107d7e3ddcaf136980d734`，verify + 四平台 build + publish success，十文件与来源证明通过（§108） |
+| 官网数据 | ✅ site-refresh `49357454275` 成功，提交 `4c8e520`：`v0.3.0-rc.2.shell.0`、八资产 `gitcode_ok=true`、下载页/变更日志/sitemap 同步；发布说明中英文 bullet 数一致（`6541a82`），GitHub Release 正文已同步修正；见 §108 |
+| 国内镜像 | ✅ GitCode release `95254` / tag `7c6e8885…`（`--status latest`）；八资产匿名 Range GET 8/8；amd64 deb 全量下载 298,311,832 B，SHA-256 `4515d2bd…` 与官方 `.sha256` 一致（§108） |
+| 实时下载统计 | 站点数据快照（2026-12-14T18:18Z）：安装包 14898（mac 1460 / Windows 11415 / Linux 2023），94 个版本；两种统计不混用 |
 
 ## 二、官网浅色体系与声明精简（2026-08-15 已提交部署，无新 tag）
 
@@ -3341,3 +3341,58 @@ QA提交9fb0ff17798225287589d22b88540e9ba01be006新增全部可用镜像按钮�
    提交覆盖该 bot 提交。
 9. **收尾**：关闭 #155（发布失败）与 10 个 dsh-watch 单 #142/#144/#145/#146/#147/#148/#149/#150/#153/#154，
    原因统一指向第 2 条的补丁机制改造；当前开放 issue 为 0。
+
+## 108. 发布 v0.3.0-rc.2.shell.0（内核 0.3.0-rc.2 + Node 24.24.0 + 浮窗二轮紧凑化 + 官网刷新，2026-12-15）
+
+1. **内核升级**：`node scripts/version.mjs bump dsh 0.3.0-rc.2` → 复合版本 `0.3.0-rc.2.shell.0`；
+   32 个 `dsh-*` peer pin 同步；新 app-boot 的 peer 把 `@deepseek-ai/cordis-plugin-group` 从 `~1.1.0`
+   抬到 `~1.2.0`，`@deepseek-ai/cordis` 落 4.2.0；`sync-release-age-excludes` 342 → 316 条；
+   `manifest/harness` 锁文件重生成（resolved 796）后 `pnpm run bootstrap` 全绿
+   （`audit-harness-peers: closure satisfied`，closure 533M）。
+2. **内置 Node 24.21.0 → 24.24.0**：新内核 `@deepseek-ai/dsh@0.3.0-rc.2` 的 engines 是
+   `^24.22.3 || >=26.13.1`，旧 24.21.0 不满足；`node scripts/fetch-node.mjs --update-pin` 从官方
+   dist 重新固定 v24.24.0 的六平台 SHA-256。
+3. **维护补丁与 dsh-watch 阻塞**：复核 0.2.2-rc.3 → 0.3.0-rc.2 的上游 bundle：
+   host `dsh-api-session-controller/lib/index.js` 162,928 → 149,559 B（4300 → 3969 行）、
+   workspace `dsh-client-ui-workspace/lib/client.js` 205,018 → 269,615 B（仍 4 行压缩）、
+   account `dsh-client-ui-settings-account/lib/client.js` 187,335 → 187,156 B；所有生命周期/账号锚点
+   仍唯一命中。分支创建从 `agents.create({ sessionId: childId, seed … })` 改为
+   `source.data.fork()` + `agents.createFromData()`；`scripts/patch-session-trash.mjs` 同时包装新调用，
+   保证 fork 子会话句柄仍被 `keepTrashHandle` 跟踪；`REVIEWED_KERNELS` 加入 `0.3.0-rc.2`。
+4. **桌面工具浮窗第二轮紧凑化**：删去与快捷卡片「管理应用」重复的整行「飞书连接」入口（卡片不可用时保留）；
+   说明收单行、间距/图标/状态格收紧、宽度 340 → 336；中文/英文高度 492/505 → 398/395 px；
+   状态点按 `harnessPhase` 使用成功/警告/错误主题色，加入毛玻璃、过渡与 reduced-motion 处理。
+5. **官网与测试夹具**：中英文当前版本重点更新到 0.3.0-rc.2；重点卡加主题强调线、`text-wrap`、
+   英文 Star 计数槽与星标门槛门禁；`style.css?v=44 → v=45`；四套产品截图用新打包应用重拍
+   （`?v=2 → v=3`）。0.3.0 适配：companion 夹具改用 webserver 路由 `auth`（`connection.requestRejection`
+   已移除）；trash helper 不再挂载已无 default 导出的 Session service；Windows CI 暴露的
+   legacy settings 导入/设置面板时序修复为 profile + settings.yaml 双 store 预置、whale 等待
+   settings dialog 可见与菜单类断言（见第 6 条）。
+6. **发布过程与失败修复**：
+   - 未发布 tag 两次重指（`06d2ba4 → a394bcb → 7c6e888`，均无 release 资产；后最终发布时 tag 为
+     `7c6e8885f5611336ae107d7e3ddcaf136980d734`）。
+   - 首个 Windows 失败：`builtin-whale` 读取 `.dshw-size.json` 后 `--dshw-scale` 断言竞态，e2e 改为
+     `expect.poll`；随后 Windows 又暴露 Settings 对话框被 legacy settings 导入/启动时序关闭，
+     夹具改为双 store 预置 + 等待 dialog 可见；`trash-ui` 同名首次冲突由 profile + 引导偏好修复。
+   - macOS `build (macos-15)` 多次因 GitHub-hosted runner 容量约束排队约 15 分钟后被取消
+     （GitHub community discussion #212075），最终 run `49341090131` attempt 1 取消 macOS 后，
+     `gh run rerun 49341090131 --failed` 重跑 macOS 成功，publish 成功；verify 的 worker teardown
+     告警由 guarded runner 按 suite summary 判定（已知问题）。
+   - 最终 run `49341090131` attempt 2：verify + build（macos-15 / windows-2022 / ubuntu-24.04 /
+     ubuntu-24.04-arm）+ publish 全绿；GitHub release 10 资产、`prerelease=false`，published
+     2026-12-14T18:08:44Z。
+7. **GitCode 镜像**：`gitcode-release.sh upload` 8 个公开资产 → `create --status latest`
+   （release id `95254`，ref `7c6e8885…`，asset_count 8）；`mirror-gitcode-v2.mjs --check-only`
+   8/8 present；publisher verify 匿名 Range GET `ok`；amd64 deb 全量下载 298,311,832 B，
+   SHA-256 `4515d2bdbf598e2c71bc89cfbe6f3eb87c82fe77712e0541b3d4a20a952f463b` 与官方 `.sha256` 一致。
+8. **官网数据**：`release: edited` 触发的 Site Data Refresh `49357454275` 成功（此前一次因发布说明
+   中文 5 条 / 英文 6 条 bullet 被 `gen-site-changelog` 拒绝，修正为 5/5 并以 `6541a82` 提交，
+   GitHub Release 正文同步更新）；本次提交 `4c8e520` 含新 tag、8 个 `gitcode_ok=true`、
+   changelog/download/sitemap 更新；`pnpm run site:check` 与 `check-site-ui` 10 passed。
+9. **本地门禁**：`pnpm run verify` 通过（typecheck、runtime:check、546 个单测，coverage lines 90.27 /
+   branches 82.53 / functions 87.29、site:check、build）；LAN pairing 2/2、market offline 1/1、
+   market real 2/2、desktop-controls-density 2/2（398/395 px ≤ 430）、desktop-ui-review 6/6、
+   全量源码 E2E 41 passed/15 skipped、packaged @smoke 29 passed/1 skipped、packaged smoke 与
+   smoke-ui 通过。
+10. **收尾**：关闭 25 张 dsh-watch 失败单（#156–#189 区间内）以及发布/官网失败单 #190、#191；
+    当前开放 issue 仅 #175（win32 x64 用户反馈，与本版无关）。
