@@ -9,19 +9,17 @@ import { locatePackagedExecutable } from '../scripts/packaged-locator.mjs'
 const PACKAGED = process.env.DSH_E2E_PACKAGED === '1'
 
 const FIXTURE_PLUGIN = `export function apply(ctx) {
-  // Put the fixture behind the same connection fence as real plugin routes:
-  // the companion probe must use the window session, not a bare Node fetch.
-  ctx.inject(['webServer', 'connection'], (hostCtx) => {
+  // 0.3.0 moved the connection fence into the webserver: each named route
+  // carries an auth policy (required by default) and the server rejects an
+  // unauthorized request before the handler runs. Keep the fixture explicitly
+  // behind that same fence, so the companion probe must use the window
+  // session, not a bare Node fetch.
+  ctx.inject(['webServer'], (hostCtx) => {
     ctx.effect(() => hostCtx.webServer.register({
       kind: 'prefix',
       path: '/__companion-fixture',
+      auth: 'required',
       handler: (req, res) => {
-        const rejection = hostCtx.connection.requestRejection(req)
-        if (rejection) {
-          res.statusCode = typeof rejection === 'number' ? rejection : 403
-          res.end()
-          return
-        }
         res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
         res.end('<!doctype html><html><head><title>Companion Fixture</title></head><body><h1 id="companion-fixture">companion ok</h1></body></html>')
       },

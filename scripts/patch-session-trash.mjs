@@ -66,7 +66,18 @@ export function patchSessionTrash(source) {
     return `return this.keepTrashHandle(await this.ctx.agents.${operation}({${options}}));`
   })
   if (handles !== 3) throw new Error('session-trash patch: owning create/resume sites changed')
-  patched = replaceOnce(patched, '\t\t\t\tawait this.ctx.agents.create({\n\t\t\t\t\tsessionId: childId,', '\t\t\t\tthis.agents.keepTrashHandle(await this.ctx.agents.create({\n\t\t\t\t\tsessionId: childId,')
+  if (patched.includes('\t\t\t\tawait agents.createFromData(child, {')) {
+    // 0.3.0-rc.2 forks a child from Session data: the old
+    // `agents.create({ sessionId: childId, seed … })` call became
+    // `source.data.fork(childId, …)` followed by `agents.createFromData(child, …)`.
+    // Keep the child handle tracked at this owning site as well, otherwise a
+    // forked session's agent would be invisible to trash and could not be
+    // disposed with its parent. The returned handle has the same shape as
+    // create/resume, so keepTrashHandle is unchanged.
+    patched = replaceOnce(patched, '\t\t\t\tawait agents.createFromData(child, {', '\t\t\t\tthis.agents.keepTrashHandle(await agents.createFromData(child, {')
+  } else {
+    patched = replaceOnce(patched, '\t\t\t\tawait this.ctx.agents.create({\n\t\t\t\t\tsessionId: childId,', '\t\t\t\tthis.agents.keepTrashHandle(await this.ctx.agents.create({\n\t\t\t\t\tsessionId: childId,')
+  }
   patched = replaceOnce(patched, '\t\t\t\t\tsetup: composition.setup\n\t\t\t\t});', '\t\t\t\t\tsetup: composition.setup\n\t\t\t\t}));')
   // 0.2.2-alpha.2 split Session creation into SessionCommandController and
   // dropped the outer controller's `inspect` method (the old anchor here). The
@@ -146,8 +157,34 @@ export function patchWorkspaceTrashNavigation(source) {
  *  (upstream itself no longer reads `removed`, but the inserted guard does, and
  *  the minified session-controller client still relays `removed = true`). Only
  *  the whitespace anchor changed, so the transform now also accepts the
- *  minified form. */
-export const REVIEWED_KERNELS = ['0.2.1-rc.1', '0.2.1-rc.2', '0.2.2-alpha.2', '0.2.2-alpha.3', '0.2.2-rc.3']
+ *  minified form.
+ *  0.2.2-rc.3 → 0.3.0-rc.2:
+ *  - Host `dsh-api-session-controller/lib/index.js` shrank 162,928 → 149,559
+ *    bytes (4300 → 3969 lines) and moved 914 diff lines, mostly around model
+ *    catalog/agent-preset plumbing. Every lifecycle anchor still resolves
+ *    exactly once — the ApiSessionAgentController class, its
+ *    "sessionPersistence" dependency, `resolve`, `claim`, the three
+ *    `agents.resume/create(...).agent` handle sites, the `resolveAgent`
+ *    delegation, and the two maps (`resumes`/`claims`) the idle guard checks.
+ *  - The fork child site changed shape: `agents.create({ sessionId: childId,
+ *    seed, … })` became `source.data.fork(childId, …)` followed by
+ *    `agents.createFromData(child, { mode, agentOptions, setup })` (an upstream
+ *    move to the AgentRegistry data API, documented on
+ *    `@deepseek-ai/dsh-agent`'s `createFromData`). The child handle is still
+ *    the owning reference that needs `keepTrashHandle`, so the transform wraps
+ *    the new call; the other three create/resume sites are unchanged.
+ *  - Workspace client `dsh-client-ui-workspace/lib/client.js` grew 205,018 →
+ *    269,615 bytes (still 4 minified lines). `watchNavigation()`'s reconcile
+ *    still opens with `if(this.clearArchivedCurrent())return;` and
+ *    `clearArchivedCurrent()` / `clearMain()` are byte-identical. The
+ *    removed-session relay gained a parameter
+ *    (`handleRemoved(removed)`; true on removal, false when a summary
+ *    reappears) and the snapshot still carries `removed`, so the inserted
+ *    guard reading `getSnapshot().removed` stays valid.
+ *  - Account client `dsh-client-ui-settings-account/lib/client.js` shrank
+ *    187,335 → 187,156 bytes; both account-patch anchors still resolve exactly
+ *    once and the shared REVIEWED_KERNELS gate covers it. */
+export const REVIEWED_KERNELS = ['0.2.1-rc.1', '0.2.1-rc.2', '0.2.2-alpha.2', '0.2.2-alpha.3', '0.2.2-rc.3', '0.3.0-rc.2']
 
 /** Only the shell-owned deployed closure is an allowed target. */
 export async function patchBundledSessionTrash(root, upstreamRoot = root) {

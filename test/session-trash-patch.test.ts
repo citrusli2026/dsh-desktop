@@ -43,8 +43,16 @@ function fixture({ status = 'idle', queued = false, owned = true, maintenance = 
 test('pinned lifecycle patch is idempotent and fails closed on changed upstream anchors', () => {
   assert.equal(patchSessionTrash(patched), patched)
   assert.throws(() => patchSessionTrash(upstream.replace('async claim(', 'async changedClaim(')), /anchor changed/)
-  assert.match(patched, /this\.agents\.keepTrashHandle\(await this\.ctx\.agents\.create/)
+  assert.match(patched, /return this\.keepTrashHandle\(await this\.ctx\.agents\.create\(/)
   assert.match(patched, /"sessions",\s+"sessionPersistence",\s+"sessionProjections"/)
+})
+
+test('a forked child session keeps its owning handle through createFromData', () => {
+  // 0.3.0-rc.2 moved the fork child off agents.create({sessionId: childId})
+  // onto source.data.fork() + agents.createFromData(child, …). The handle is
+  // what trash disposes, so the transform must wrap this newer owning site too.
+  assert.match(patched, /this\.agents\.keepTrashHandle\(await agents\.createFromData\(child, \{/)
+  assert.equal((patched.match(/keepTrashHandle\(await /g) ?? []).length, 4)
 })
 
 test('owned idle removal holds maintenance, flushes, blocks admission, then disposes the exact handle', async () => {

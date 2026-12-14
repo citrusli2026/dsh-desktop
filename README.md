@@ -70,7 +70,7 @@ Get installers from the [website](https://dsh-desktop.com) (shows GitHub and the
 
 ## Versioning
 
-Versions and tags are composite: `<dsh version>.shell.<shell rev>` — e.g. `0.2.2-rc.3.shell.0` bundles `@deepseek-ai/dsh` 0.2.2-rc.3 at shell revision 0. `scripts/version.mjs` owns the version field; a daily `dsh-watch` workflow checks upstream npm and opens a verified bump PR automatically. A source version is not a published download; the website lists released builds only.
+Versions and tags are composite: `<dsh version>.shell.<shell rev>` — e.g. `0.3.0-rc.2.shell.0` bundles `@deepseek-ai/dsh` 0.3.0-rc.2 at shell revision 0. `scripts/version.mjs` owns the version field; a daily `dsh-watch` workflow checks upstream npm and opens a verified bump PR automatically. A source version is not a published download; the website lists released builds only.
 
 ## Development
 
@@ -78,7 +78,7 @@ Requires Node `^22.19.0 || >=24.0.0` and pnpm 10.33.2:
 
 ```sh
 pnpm install         # deps + Electron binary
-pnpm run bootstrap   # materialize the harness closure + bundled Node 24.21.0
+pnpm run bootstrap   # materialize the harness closure + bundled Node 24.24.0
 pnpm run dev         # run locally
 pnpm run smoke       # smoke: harness ready -> window loads -> verify page -> exit
 pnpm run verify      # typecheck, unit tests + coverage, site checks, build

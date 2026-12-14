@@ -1,14 +1,14 @@
 {
-  "version": "v24.21.0",
-  "pinnedAt": "2026-09-13",
-  "source": "https://nodejs.org/dist/v24.21.0/SHASUMS256.txt",
+  "version": "v24.24.0",
+  "pinnedAt": "2026-12-14",
+  "source": "https://nodejs.org/dist/v24.24.0/SHASUMS256.txt",
   "comment": "Pinned Node.js 24 LTS runtime for the bundled harness (scripts/fetch-node.mjs). Hashes are recorded from the official nodejs.org SHASUMS256.txt at pin time; mirrors only deliver bytes that must match. Bump deliberately: node scripts/fetch-node.mjs --update-pin",
   "sha256": {
-    "darwin-arm64": "bed7eea5325e1108f32ce5228ddd6a5f0f08a499ee42aa7442aea583702f6057",
-    "darwin-x64": "1462cb3b3046b815cf8ea436d3da450ec1a9f11dac7e5a46b0ada5305d7e8097",
-    "linux-arm64": "724282c3b43aec998aa9527380465b45d229e021b58035f5f4f63095eabfe5d5",
-    "linux-x64": "6e1db87ef58b8819e5d5402eff1536491b18edd8eb7bee5ef7897876e88dc5ff",
-    "win-arm64": "8779b1bde1d39f8d420e3b57aa657b39891af434d3de44a919044cec06785921",
-    "win-x64": "158f7685b44de51f6c0df1d153526cbcd3e1bc739a8dfc607721cef75de9e541"
+    "darwin-arm64": "a729e07b7a04780eaf657544ab0a6d6c25a64a06f835cbc4caf50d9fe4126e14",
+    "darwin-x64": "584e8ea7a28ae61bd74d550c23883026b6febf7c0def35588a0ff62128875272",
+    "linux-arm64": "b6f6681e3560e4d61ffbcd6686e25640624276f4b6b28015647bbeee0fb9a5a8",
+    "linux-x64": "dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937",
+    "win-arm64": "e182bd1026a6811c5ef22d8380dcc0bbb78006f752ee911f830f9b418e0da22f",
+    "win-x64": "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc"
   }
 }
