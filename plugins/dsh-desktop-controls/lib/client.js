@@ -16,6 +16,10 @@ window.__ModuleLoader__.load({
         --dsh-controls-muted: var(--dsw-alias-label-secondary, #6d7380);
         --dsh-controls-border: var(--dsw-alias-border-l2, rgba(31, 35, 43, .12));
         --dsh-controls-accent-soft: color-mix(in srgb, var(--dsh-controls-accent) 9%, transparent);
+        --dsh-controls-success: var(--dsw-alias-state-success-primary, #128b5c);
+        --dsh-controls-warn: var(--dsw-alias-state-warn-primary, #9a6700);
+        --dsh-controls-danger: var(--dsw-alias-state-error-primary, #c33);
+        --dsh-controls-shadow: 0 18px 46px rgba(31, 35, 43, .2), 0 2px 8px rgba(31, 35, 43, .06);
         color: var(--dsh-controls-text);
         font-family: inherit;
         pointer-events: none;
@@ -40,26 +44,30 @@ window.__ModuleLoader__.load({
       body:has([data-dsh-desktop-controls-panel]) .dshwv-root { display: none !important; }
       [data-dsh-desktop-controls] [data-dsh-controls-trigger] {
         align-items: center;
-        background: color-mix(in srgb, var(--dsh-controls-panel) 92%, transparent);
-        border: 1px solid var(--dsh-controls-border);
+        backdrop-filter: blur(16px) saturate(1.15);
+        background: color-mix(in srgb, var(--dsh-controls-panel) 90%, transparent);
+        border: 1px solid color-mix(in srgb, var(--dsh-controls-border) 85%, var(--dsh-controls-accent));
         border-radius: 999px;
-        box-shadow: 0 4px 18px rgba(31, 35, 43, .12);
+        box-shadow: 0 3px 14px rgba(31, 35, 43, .12), inset 0 1px 0 rgba(255, 255, 255, .35);
         color: var(--dsh-controls-text);
         cursor: grab;
         display: inline-flex;
-        gap: 7px;
-        min-height: 34px;
-        padding: 0 11px 0 8px;
+        gap: 6px;
+        min-height: 32px;
+        padding: 0 10px 0 6px;
         pointer-events: auto;
         touch-action: none;
-        transition: border-color .16s ease, box-shadow .16s ease;
+        transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
         user-select: none;
         white-space: nowrap;
       }
       [data-dsh-desktop-controls] [data-dsh-controls-trigger]:hover {
+        background: color-mix(in srgb, var(--dsh-controls-panel) 96%, transparent);
         border-color: color-mix(in srgb, var(--dsh-controls-accent) 48%, var(--dsh-controls-border));
-        box-shadow: 0 6px 22px rgba(31, 35, 43, .16);
+        box-shadow: 0 6px 20px rgba(31, 35, 43, .16), inset 0 1px 0 rgba(255, 255, 255, .35);
+        transform: translateY(-1px);
       }
+      [data-dsh-desktop-controls] [data-dsh-controls-trigger]:active { transform: translateY(0) scale(.98); }
       [data-dsh-desktop-controls] [data-dsh-controls-trigger][data-dsh-controls-dragging] { cursor: grabbing; }
       [data-dsh-desktop-controls] [data-dsh-controls-trigger]:focus-visible,
       [data-dsh-desktop-controls] [data-dsh-controls-action]:focus-visible,
@@ -72,33 +80,39 @@ window.__ModuleLoader__.load({
       }
       [data-dsh-desktop-controls] [data-dsh-controls-mark] {
         align-items: center;
-        background: var(--dsh-controls-accent);
+        background: linear-gradient(145deg, color-mix(in srgb, var(--dsh-controls-accent) 82%, #fff), var(--dsh-controls-accent));
         border-radius: 999px;
         color: #fff;
         display: inline-flex;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 700;
-        height: 22px;
+        height: 20px;
         justify-content: center;
-        width: 22px;
+        width: 20px;
       }
       [data-dsh-desktop-controls] [data-dsh-controls-label] {
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 600;
         letter-spacing: .01em;
         line-height: 1;
       }
       [data-dsh-desktop-controls] [data-dsh-controls-panel] {
-        background: var(--dsh-controls-panel);
-        border: 1px solid var(--dsh-controls-border);
-        border-radius: 18px;
-        box-shadow: 0 18px 48px rgba(31, 35, 43, .2);
+        animation: dsh-controls-pop .16s ease-out;
+        backdrop-filter: blur(22px) saturate(1.2);
+        background: color-mix(in srgb, var(--dsh-controls-panel) 96%, transparent);
+        border: 1px solid color-mix(in srgb, var(--dsh-controls-border) 90%, var(--dsh-controls-accent));
+        border-radius: 16px;
+        box-shadow: var(--dsh-controls-shadow), inset 0 1px 0 rgba(255, 255, 255, .28);
         margin: 0;
         max-height: calc(100vh - 16px);
         overflow: auto;
         position: fixed;
         pointer-events: auto;
-        width: min(340px, calc(100vw - 32px));
+        width: min(336px, calc(100vw - 32px));
+      }
+      @keyframes dsh-controls-pop {
+        from { opacity: 0; transform: translateY(-4px) scale(.985); }
+        to { opacity: 1; transform: none; }
       }
       /* 首次引导卡片继续使用 eyebrow 行；浮动面板本身不再渲染它。 */
       [data-dsh-desktop-controls] [data-dsh-controls-eyebrow] {
@@ -110,9 +124,10 @@ window.__ModuleLoader__.load({
         line-height: 1;
         margin-bottom: 7px;
       }
-      /* 紧凑：标题与状态同一行，说明最多两行，不再有 eyebrow 行。 */
+      /* 紧凑：标题与状态同一行，说明单行截断（完整文案保留在 title）；
+         不再有 eyebrow 行。 */
       [data-dsh-desktop-controls] [data-dsh-controls-panel-head] {
-        padding: 13px 14px 10px;
+        padding: 11px 12px 8px;
       }
       [data-dsh-desktop-controls] [data-dsh-controls-title-row] {
         align-items: center;
@@ -121,7 +136,7 @@ window.__ModuleLoader__.load({
         justify-content: space-between;
       }
       [data-dsh-desktop-controls] [data-dsh-controls-heading] {
-        font-size: 15px;
+        font-size: 14px;
         font-weight: 720;
         letter-spacing: -.01em;
         margin: 0;
@@ -135,58 +150,75 @@ window.__ModuleLoader__.load({
       }
       [data-dsh-desktop-controls] [data-dsh-controls-panel-copy] {
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
+        -webkit-line-clamp: 1;
         color: var(--dsh-controls-muted);
         display: -webkit-box;
-        font-size: 10.5px;
-        line-height: 1.35;
-        margin: 3px 0 0;
+        font-size: 10px;
+        line-height: 1.3;
+        margin: 2px 0 0;
         overflow: hidden;
       }
       [data-dsh-desktop-controls] [data-dsh-controls-status] {
         align-items: center;
-        background: var(--dsh-controls-panel-muted);
+        background: color-mix(in srgb, var(--dsh-controls-panel-muted) 80%, transparent);
         border: 1px solid var(--dsh-controls-border);
         border-radius: 999px;
         color: var(--dsh-controls-muted);
         display: inline-flex;
         flex: 0 0 auto;
-        font-size: 9.5px;
-        gap: 5px;
+        font-size: 9px;
+        gap: 4px;
         line-height: 1;
         margin: 0;
         max-width: 124px;
         overflow: hidden;
-        padding: 4px 7px;
+        padding: 3px 6px;
         text-overflow: ellipsis;
+        transition: background-color .16s ease, border-color .16s ease;
         white-space: nowrap;
       }
       [data-dsh-desktop-controls] [data-dsh-controls-status]::before {
-        background: var(--dsh-controls-accent);
+        background: var(--dsh-controls-success);
         border-radius: 999px;
         content: "";
         flex: 0 0 auto;
         height: 5px;
         width: 5px;
       }
+      [data-dsh-desktop-controls] [data-dsh-controls-status][data-dsh-controls-phase="starting"]::before {
+        animation: dsh-controls-pulse 1.4s ease-in-out infinite;
+        background: var(--dsh-controls-warn);
+      }
+      [data-dsh-desktop-controls] [data-dsh-controls-status][data-dsh-controls-phase="crashed"]::before {
+        background: var(--dsh-controls-danger);
+      }
+      @keyframes dsh-controls-pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: .35; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        [data-dsh-desktop-controls] [data-dsh-controls-panel] { animation: none; }
+        [data-dsh-desktop-controls] [data-dsh-controls-status][data-dsh-controls-phase="starting"]::before { animation: none; }
+        [data-dsh-desktop-controls] [data-dsh-controls-trigger] { transition: none; }
+      }
       [data-dsh-desktop-controls] [data-dsh-controls-group] {
-        border-top: 1px solid var(--dsh-controls-border);
-        padding: 5px 8px 6px;
+        border-top: 1px solid color-mix(in srgb, var(--dsh-controls-border) 80%, transparent);
+        padding: 4px 7px 5px;
       }
       [data-dsh-desktop-controls] [data-dsh-controls-group-label] {
         color: var(--dsh-controls-muted);
-        font-size: 8.5px;
+        font-size: 8px;
         font-weight: 750;
-        letter-spacing: .1em;
+        letter-spacing: .09em;
         margin: 0;
-        /* 7px 让标签左缘与按钮内的图标列对齐（按钮 padding 7px）。 */
-        padding: 1px 7px 4px;
+        /* 6px 让标签左缘与按钮内的图标列对齐（按钮 padding 6px）。 */
+        padding: 1px 6px 3px;
         text-transform: uppercase;
       }
       /* 双列按钮：工具型动作两两同排（9 行降到 6 行）；落单的动作整行铺满。 */
       [data-dsh-desktop-controls] [data-dsh-controls-actions] {
         display: grid;
-        gap: 3px;
+        gap: 2px;
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       [data-dsh-desktop-controls] [data-dsh-controls-actions] > *:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -196,39 +228,45 @@ window.__ModuleLoader__.load({
         align-items: center;
         background: transparent;
         border: 1px solid transparent;
-        border-radius: 9px;
+        border-radius: 8px;
         color: var(--dsh-controls-text);
         cursor: pointer;
         display: grid;
-        gap: 6px;
-        grid-template-columns: 22px minmax(0, 1fr) auto;
-        min-height: 26px;
+        gap: 5px;
+        grid-template-columns: 20px minmax(0, 1fr) auto;
+        min-height: 24px;
         overflow: hidden;
-        padding: 3px 7px;
+        padding: 2px 6px;
         text-align: left;
+        transition: background-color .14s ease, border-color .14s ease;
         width: 100%;
       }
       [data-dsh-desktop-controls] [data-dsh-controls-action]:hover {
         background: var(--dsh-controls-accent-soft);
         border-color: color-mix(in srgb, var(--dsh-controls-accent) 18%, transparent);
       }
+      [data-dsh-desktop-controls] [data-dsh-controls-action]:hover [data-dsh-controls-action-mark] {
+        border-color: color-mix(in srgb, var(--dsh-controls-accent) 32%, var(--dsh-controls-border));
+        color: var(--dsh-controls-accent);
+      }
       [data-dsh-desktop-controls] [data-dsh-controls-action][data-dsh-controls-action-primary] {
-        background: var(--dsh-controls-accent-soft);
-        border-color: color-mix(in srgb, var(--dsh-controls-accent) 18%, transparent);
+        background: color-mix(in srgb, var(--dsh-controls-accent) 10%, transparent);
+        border-color: color-mix(in srgb, var(--dsh-controls-accent) 24%, transparent);
       }
       [data-dsh-desktop-controls] [data-dsh-controls-action-mark] {
         align-items: center;
         background: var(--dsh-controls-panel-muted);
         border: 1px solid var(--dsh-controls-border);
-        border-radius: 6px;
+        border-radius: 5px;
         color: var(--dsh-controls-muted);
         display: inline-flex;
-        font-size: 8px;
+        font-size: 7.5px;
         font-weight: 750;
-        height: 20px;
+        height: 18px;
         justify-content: center;
         letter-spacing: .01em;
-        width: 22px;
+        transition: border-color .14s ease, color .14s ease;
+        width: 20px;
       }
       [data-dsh-desktop-controls] [data-dsh-controls-action][data-dsh-controls-action-primary] [data-dsh-controls-action-mark] {
         background: var(--dsh-controls-accent);
@@ -238,7 +276,7 @@ window.__ModuleLoader__.load({
       /* 一行一个功能：标题独占一行并截断，不再渲染副标题描述。 */
       [data-dsh-desktop-controls] [data-dsh-controls-action-title] {
         display: block;
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 650;
         line-height: 1.2;
         min-width: 0;
@@ -256,24 +294,24 @@ window.__ModuleLoader__.load({
       /* 飞书快捷控制：当前应用、桌面进程与通道状态分开显示；操作只在点击后发生。
          三格状态压成一行，面板里只占约 100px 高。 */
       [data-dsh-desktop-controls] [data-dsh-feishu-quick] {
-        background: var(--dsh-controls-panel-muted);
-        border: 1px solid var(--dsh-controls-border);
-        border-radius: 10px;
+        background: color-mix(in srgb, var(--dsh-controls-panel-muted) 72%, var(--dsh-controls-panel));
+        border: 1px solid color-mix(in srgb, var(--dsh-controls-border) 80%, transparent);
+        border-radius: 9px;
         display: grid;
-        gap: 4px;
+        gap: 3px;
         margin: 0 0 4px;
-        padding: 7px 8px;
+        padding: 6px 7px;
       }
       [data-dsh-desktop-controls] [data-dsh-feishu-quick][data-state="crashed"],
       [data-dsh-desktop-controls] [data-dsh-feishu-quick][data-state="degraded"] {
-        border-color: color-mix(in srgb, #c33 36%, var(--dsh-controls-border));
+        border-color: color-mix(in srgb, var(--dsh-controls-danger) 36%, var(--dsh-controls-border));
       }
-      [data-dsh-desktop-controls] [data-dsh-feishu-quick-head] { align-items: baseline; display: flex; gap: 6px; min-width: 0; }
-      [data-dsh-desktop-controls] [data-dsh-feishu-quick-head] strong { flex: 0 0 auto; font-size: 11px; font-weight: 650; }
+      [data-dsh-desktop-controls] [data-dsh-feishu-quick-head] { align-items: baseline; display: flex; gap: 5px; min-width: 0; }
+      [data-dsh-desktop-controls] [data-dsh-feishu-quick-head] strong { flex: 0 0 auto; font-size: 10.5px; font-weight: 650; }
       [data-dsh-desktop-controls] [data-dsh-feishu-quick-app] {
         color: var(--dsh-controls-muted);
-        font-size: 10px;
-        line-height: 1.3;
+        font-size: 9.5px;
+        line-height: 1.25;
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -281,21 +319,21 @@ window.__ModuleLoader__.load({
       }
       [data-dsh-desktop-controls] [data-dsh-feishu-quick-grid] {
         display: grid;
-        gap: 4px;
+        gap: 3px;
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       [data-dsh-desktop-controls] [data-dsh-feishu-quick-grid] > span {
         background: var(--dsh-controls-panel);
-        border: 1px solid var(--dsh-controls-border);
-        border-radius: 7px;
+        border: 1px solid color-mix(in srgb, var(--dsh-controls-border) 80%, transparent);
+        border-radius: 6px;
         display: grid;
         gap: 1px;
         min-width: 0;
-        padding: 3px 5px;
+        padding: 2px 4px;
       }
       [data-dsh-desktop-controls] [data-dsh-feishu-quick-grid] small {
         color: var(--dsh-controls-muted);
-        font-size: 8px;
+        font-size: 7.5px;
         letter-spacing: .02em;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -305,48 +343,53 @@ window.__ModuleLoader__.load({
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
         display: -webkit-box;
-        font-size: 10px;
+        font-size: 9.5px;
         font-weight: 650;
-        line-height: 1.15;
+        line-height: 1.12;
         overflow: hidden;
       }
       [data-dsh-desktop-controls] [data-dsh-feishu-quick-grid] > span[data-state="ready"] strong,
-      [data-dsh-desktop-controls] [data-dsh-feishu-quick-grid] > span[data-state="online"] strong { color: #128b5c; }
+      [data-dsh-desktop-controls] [data-dsh-feishu-quick-grid] > span[data-state="online"] strong { color: var(--dsh-controls-success); }
       [data-dsh-desktop-controls] [data-dsh-feishu-quick-grid] > span[data-state="starting"] strong,
       [data-dsh-desktop-controls] [data-dsh-feishu-quick-grid] > span[data-state="connecting"] strong,
-      [data-dsh-desktop-controls] [data-dsh-feishu-quick-grid] > span[data-state="degraded"] strong { color: #9a6700; }
+      [data-dsh-desktop-controls] [data-dsh-feishu-quick-grid] > span[data-state="degraded"] strong { color: var(--dsh-controls-warn); }
       [data-dsh-desktop-controls] [data-dsh-feishu-quick-grid] > span[data-state="crashed"] strong,
-      [data-dsh-desktop-controls] [data-dsh-feishu-quick-grid] > span[data-state="offline"] strong { color: #c33; }
+      [data-dsh-desktop-controls] [data-dsh-feishu-quick-grid] > span[data-state="offline"] strong { color: var(--dsh-controls-danger); }
       [data-dsh-desktop-controls] [data-dsh-feishu-hint] {
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
         color: var(--dsh-controls-muted);
         display: -webkit-box;
-        font-size: 9.5px;
-        line-height: 1.3;
+        font-size: 9px;
+        line-height: 1.25;
         margin: 0;
         overflow: hidden;
       }
-      [data-dsh-desktop-controls] [data-dsh-feishu-quick-actions] { display: flex; flex-wrap: wrap; gap: 4px; }
+      [data-dsh-desktop-controls] [data-dsh-feishu-quick-actions] { display: flex; flex-wrap: wrap; gap: 3px; }
       [data-dsh-desktop-controls] [data-dsh-feishu-quick-actions] button {
         background: var(--dsh-controls-panel);
         border: 1px solid var(--dsh-controls-border);
-        border-radius: 8px;
+        border-radius: 7px;
         color: var(--dsh-controls-text);
         cursor: pointer;
-        font-size: 10.5px;
+        font-size: 10px;
         font-weight: 650;
-        min-height: 24px;
-        padding: 0 9px;
+        min-height: 22px;
+        padding: 0 8px;
+        transition: background-color .14s ease, border-color .14s ease;
+      }
+      [data-dsh-desktop-controls] [data-dsh-feishu-quick-actions] button:hover:not([disabled]) {
+        border-color: color-mix(in srgb, var(--dsh-controls-accent) 34%, var(--dsh-controls-border));
       }
       [data-dsh-desktop-controls] [data-dsh-feishu-quick-actions] button[data-primary] {
         background: var(--dsh-controls-accent);
         border-color: var(--dsh-controls-accent);
+        box-shadow: 0 2px 8px color-mix(in srgb, var(--dsh-controls-accent) 28%, transparent);
         color: #fff;
       }
       [data-dsh-desktop-controls] [data-dsh-feishu-quick-actions] button[disabled] { cursor: not-allowed; opacity: .55; }
       [data-dsh-desktop-controls] [data-dsh-feishu-message] {
-        color: var(--dsw-alias-state-error-primary, #c33);
+        color: var(--dsh-controls-danger);
         font-size: 9.5px;
         line-height: 1.3;
       }
@@ -2761,7 +2804,7 @@ window.__ModuleLoader__.load({
             react_jsx_runtime.jsxs("header", { "data-dsh-controls-panel-head": true, children: [
               react_jsx_runtime.jsxs("div", { "data-dsh-controls-title-row": true, children: [
                 react_jsx_runtime.jsx("h2", { "data-dsh-controls-heading": true, children: copy.title }),
-                react_jsx_runtime.jsx("p", { "data-dsh-controls-status": true, "data-dsh-controls-stage": startup?.harnessStage ?? null, role: "status", title: startup?.statusLabel ?? copy.ready, children: startup?.statusLabel ?? copy.ready }),
+                react_jsx_runtime.jsx("p", { "data-dsh-controls-status": true, "data-dsh-controls-stage": startup?.harnessStage ?? null, "data-dsh-controls-phase": startup?.harnessPhase ?? null, role: "status", title: startup?.statusLabel ?? copy.ready, children: startup?.statusLabel ?? copy.ready }),
               ] }),
               react_jsx_runtime.jsx("p", { "data-dsh-controls-panel-copy": true, title: copy.panelCopy, children: copy.panelCopy }),
             ] }),
@@ -2802,7 +2845,11 @@ window.__ModuleLoader__.load({
                     ] }),
                   ] })) : null,
                 react_jsx_runtime.jsxs("div", { "data-dsh-controls-actions": true, "data-dsh-controls-actions-wide": true, children: [
-                  typeof bridge?.openConnectManager === "function" ? react_jsx_runtime.jsx(PanelAction, { mark: "FS", label: copy.feishuEntry, disabled: busy !== "", onClick: () => void openConnectManager() }) : null,
+                  // The quick card already carries its own "Manage" button
+                  // (same manager destination). Keep the FS row only when the
+                  // card is unavailable, so the connect group drops one
+                  // duplicated row instead of offering the same action twice.
+                  typeof bridge?.openConnectManager === "function" && quick === null ? react_jsx_runtime.jsx(PanelAction, { mark: "FS", label: copy.feishuEntry, disabled: busy !== "", onClick: () => void openConnectManager() }) : null,
                   lanState?.running === true ? react_jsx_runtime.jsxs(react.Fragment, { children: [
                     react_jsx_runtime.jsx(PanelAction, { mark: "QR", label: copy.lanShowQr, primary: true, disabled: busy !== "", onClick: () => void invoke("showLanPairing") }),
                     react_jsx_runtime.jsx(PanelAction, { mark: "OFF", label: copy.lanStop, disabled: busy !== "", onClick: () => void invoke("stopLanPairing") }),

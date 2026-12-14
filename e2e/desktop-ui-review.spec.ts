@@ -165,9 +165,14 @@ for (const locale of ['zh', 'en'] as const) for (const theme of ['light', 'dark'
       const trigger = page.locator('[data-dsh-controls-trigger]')
       await trigger.click()
       const panel = page.locator('[data-dsh-controls-panel]')
-      await expect(panel.getByRole('button', { name: new RegExp(entryName) })).toBeVisible()
+      // The quick card and the old standalone "Feishu connections" row opened
+      // the same manager; the row is gone while the card is present, so the
+      // card's Manage button is now the one management entry point.
+      const manageAgainButton = panel.locator('[data-dsh-feishu-manage]')
+      await expect(manageAgainButton).toBeVisible()
+      await expect(panel.getByRole('button', { name: new RegExp(`^${entryName}$`) })).toHaveCount(0)
       const pendingAgain = app.waitForEvent('window')
-      await panel.getByRole('button', { name: new RegExp(entryName) }).click()
+      await manageAgainButton.click()
       const managerAgain = await pendingAgain
       await expect(managerAgain.locator('#generate')).toBeEnabled()
       await expect(panel).toHaveCount(0)

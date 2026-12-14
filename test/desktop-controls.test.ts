@@ -35,6 +35,9 @@ test('desktop controls package exposes a safe additive client plugin contract', 
   assert.match(client, /lastInstall/)
   assert.match(client, /getStartupStatus/)
   assert.match(client, /data-dsh-controls-stage/)
+  // Status dot reflects the real harness phase (ready/starting/crashed).
+  assert.match(client, /data-dsh-controls-phase/)
+  assert.match(client, /data-dsh-controls-phase="starting"/)
   assert.match(client, /installDshMarket/)
   assert.match(client, /marketInstall/)
   assert.match(client, /marketDamaged/)
@@ -110,6 +113,9 @@ test('desktop controls package exposes a safe additive client plugin contract', 
   assert.match(client, /data-dsh-feishu-restart/)
   assert.match(client, /data-dsh-feishu-manage/)
   assert.match(client, /data-dsh-feishu-loading/)
+  // The quick card's Manage button is the single manager entry while the card
+  // is shown; the old wide FS row returns only if the card is unavailable.
+  assert.match(client, /quick === null \? react_jsx_runtime\.jsx\(PanelAction, \{ mark: "FS"/)
   assert.match(client, /role: "group", "aria-label": copy\.feishuQuickTitle/)
   for (const key of ['feishuQuickTitle', 'feishuApplication', 'feishuProcess', 'feishuNoApplication', 'feishuLoading', 'feishuConfigureHint', 'feishuSecretReentryHint', 'feishuSafeModeHint', 'feishuDisabledHint', 'feishuStoppedHint', 'feishuReadyHint', 'feishuCrashHint', 'feishuStart', 'feishuStop', 'feishuRestart', 'feishuWorking', 'feishuManage', 'feishuStartFailed', 'feishuStopFailed']) {
     assert.equal((client.match(new RegExp(key + ':', 'g')) ?? []).length, 2, `${key} has Chinese and English translations`)
