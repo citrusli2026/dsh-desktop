@@ -37,7 +37,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"WebPage","name":"DSH Desktop Changelog","url":"https://dsh-desktop.com/en/changelog","inLanguage":"en","isPartOf":{"@id":"https://dsh-desktop.com/#website"}},{"@type":"WebSite","@id":"https://dsh-desktop.com/#website","url":"https://dsh-desktop.com/","name":"DSH Desktop"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DSH Desktop","item":"https://dsh-desktop.com/en"},{"@type":"ListItem","position":2,"name":"Changelog","item":"https://dsh-desktop.com/en/changelog"}]}</script>
 <!-- changelog:ld:start -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DSH Desktop changelog","inLanguage":"en","dateModified":"2026-11-15","about":{"@type":"SoftwareApplication","name":"DSH Desktop","applicationCategory":"DeveloperApplication","softwareVersion":"0.2.2-rc.3.shell.0"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DSH Desktop changelog","inLanguage":"en","dateModified":"2026-12-14","about":{"@type":"SoftwareApplication","name":"DSH Desktop","applicationCategory":"DeveloperApplication","softwareVersion":"0.3.0-rc.2.shell.0"}}</script>
 <!-- changelog:ld:end -->
 </head>
 <body>
@@ -50,6 +50,15 @@
   <p class="seo-lead">Versions are composite: <code>&lt;dsh kernel&gt;.shell.&lt;shell rev&gt;</code>. The kernel tracks the official <code>@deepseek-ai/dsh</code> package; shell revisions carry desktop-shell fixes and features only. Highlights below; full notes live on each GitHub release page.</p>
 
   <!-- changelog:auto:start -->
+  <h2>v0.3.0-rc.2.shell.0 <small>(kernel 0.3.0-rc.2)</small></h2>
+  <ul>
+    <li><strong>Kernel 0.2.2-rc.3 → 0.3.0-rc.2</strong>: the manifest pin and 32 kernel-version <code>dsh-*</code> peers move together; <code>@deepseek-ai/cordis-plugin-group</code> follows the new app-boot peer from <code>~1.1.0</code> to <code>~1.2.0</code>, <code>@deepseek-ai/cordis</code> lands on 4.2.0, release-age exemptions are re-pinned (342 → 316), the closure lockfile is regenerated, and <code>audit-harness-peers</code> reports <code>closure satisfied</code>.</li>
+    <li><strong>Bundled Node runtime 24.21.0 → 24.24.0</strong>: <code>@deepseek-ai/dsh@0.3.0-rc.2</code> declares engines <code>^24.22.3 || &gt;=26.13.1</code>, which 24.21.0 no longer satisfies; <code>fetch-node --update-pin</code> pins v24.24.0 and its six-platform SHA-256 values from the official dist.</li>
+    <li><strong>dsh-watch verification blocker fixed</strong>: the automated bump to 0.3.0-rc.1 failed in &quot;Rebuild the harness closure&quot; because the session-trash patch's reviewed-kernel list did not include the new kernel, and 0.3.0-rc.2 changed fork creation to <code>source.data.fork()</code> + <code>agents.createFromData()</code>. The host bundle moved 162,928 → 149,559 bytes (4300 → 3969 lines); every lifecycle anchor still resolves exactly once, and the new <code>createFromData</code> handle is now tracked by <code>keepTrashHandle</code>. The workspace client (205,018 → 269,615 bytes) keeps the navigation anchors, with <code>handleRemoved(removed)</code> still driving the <code>removed</code> snapshot the guard reads. The account bundle (187,335 → 187,156 bytes) keeps both anchors; the kernel is registered in <code>REVIEWED_KERNELS</code>.</li>
+    <li><strong>Desktop-tools flyout, second compaction and visual pass</strong>: the quick card's Manage button owns the manager entry, so the duplicated full-width Feishu row is removed (it returns only when the card is unavailable); the description is clamped to one line, spacing/icons/status cells are tightened, and the panel is 336 px wide. Measured 492 → 398 px (zh) and 505 → 395 px (en), about 19%/22% shorter; an e2e gate caps it at 430 px and asserts the single pairing row. The status dot follows <code>harnessPhase</code> (<code>ready</code>/<code>starting</code>/<code>crashed</code>) with theme success/warning/error tokens and a starting pulse, plus frosted glass, hover transitions, and a pop animation that respects <code>prefers-reduced-motion</code>.</li>
+    <li><strong>Website</strong>: both homepages' current-release focus now describes v0.3.0-rc.2 (kernel details, dsh-watch recovery, flyout measurements); the focus card gains an accent line, headings and paragraphs use <code>text-wrap: balance/pretty</code>, the English hero Star button gains the <code>#cta-star</code> count slot, the star-threshold browser check now expects a visible count on both pages at ≥25 stars, and the stylesheet cache key moves <code>v=44 → v=45</code>. The four product screenshot sets were re-captured from the new packaged app (hero shows the compact flyout, <code>?v=2 → v=3</code>), and the capture script now opens Settings through the account menu like a real user.</li>
+  </ul>
+
   <h2>v0.2.2-rc.3.shell.0 <small>(kernel 0.2.2-rc.3)</small></h2>
   <ul>
     <li><strong>Kernel 0.2.2-alpha.3 → 0.2.2-rc.3</strong>: the 32 <code>dsh-*</code> pins that carry the kernel version moved together (the manifest carries 38 <code>dsh-*</code> dependencies), cordis follows to 4.1.0 with <code>cordis-plugin-group ~1.1.0</code>, release-age exemptions were re-pinned (342 → 322), and the regenerated closure deploys with <code>audit-harness-peers: closure satisfied</code>. Attempts to land rc.1 through rc.3 had failed ten times (issues #142–#154) at &quot;Rebuild the harness closure&quot;: since rc.2 upstream minifies the published client bundles, so the account patch no longer matched a whole line (<code>ERR_PNPM_PATCH_FAILED</code>).</li>
@@ -103,15 +112,6 @@
     <li><strong>The whale no longer blocks the desktop-tools entry or settings dialogs</strong> (its decorative layer now sits below the Harness overlays).</li>
     <li><strong>Fix: reinstalling the plugin market no longer leaves it disabled</strong>: install <code>dshmarket@latest</code>, add the missing boot entry after a successful install, and report an explicit <code>incompatible</code> reason (with the kernel gate line) instead of blaming profile permissions. ADR 0045.</li>
     <li>The plugin code remains unmodified; approvals stay in the main window; Linux has no click-through.</li>
-  </ul>
-
-  <h2>v0.2.1-rc.2.shell.7 <small>(kernel 0.2.1-rc.2)</small></h2>
-  <ul>
-    <li><strong>The whale companion is now an optional built-in extension</strong>: the installer ships the community <code>dsh-whale-widget</code> (upstream 0.4.2 plus the companion-window integration patch proposed upstream). Enable it in “Desktop settings → Extensions → Whale companion”, click “Restart now”, and the whale shows DeepSeek balance and today's spend; minimizing the main window keeps it on the desktop and <code>−</code> restores.</li>
-    <li><strong>Off by default, removable</strong>: <code>whaleWidgetEnabled</code> defaults to false; disabling unmounts the plugin and removes the shell-owned profile links, so the plugin list, panel and companion disappear. Safe Mode never mounts it.</li>
-    <li><strong>Attribution</strong>: the settings row names MeteorNOX and links the upstream project; the vendored copy never auto-updates from npm. Code is MIT; artwork/audio stay under upstream <code>PROVENANCE.md</code> (<code>third_party/dsh-whale-widget/VENDORED.md</code>).</li>
-    <li><strong>Boundary unchanged</strong>: no DOM access, no <code>executeJavaScript</code>, no approval bridge; companion approvals hand off to the main window.</li>
-    <li><strong>Verification</strong>: full local verify, a new packaged end-to-end for the toggle → restart → whale → pet path, the default-off and Safe Mode cases, plus the existing companion and external-plugin suites.</li>
   </ul>
   <!-- changelog:auto:end -->
 
