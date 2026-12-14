@@ -72,8 +72,13 @@ async function capture(locale, theme) {
 
     const settingsLabel = locale === 'en' ? 'Settings' : '设置'
     const desktopSettingsLabel = locale === 'en' ? 'Desktop settings' : '桌面设置'
+    // Settings moved into the account menu in the current kernel; open that
+    // menu first so the capture path matches the real user flow.
+    const accountMenu = page.getByRole('button', { name: /账号菜单|Account menu/ }).first()
+    await expect(accountMenu).toBeVisible()
+    await accountMenu.click()
     const settingsButton = page.getByText(settingsLabel, { exact: true }).first()
-    await settingsButton.click({ force: true, timeout: 10_000 })
+    await settingsButton.click({ timeout: 10_000 })
     const dialog = page.locator('[role="dialog"]')
     await expect(dialog).toBeVisible()
     await dialog.getByText(desktopSettingsLabel, { exact: true }).first().click()

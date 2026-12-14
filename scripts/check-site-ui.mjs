@@ -93,9 +93,12 @@ try {
         await page.goto(origin + home, { waitUntil: 'domcontentloaded' })
         await expect(page.locator('a[data-star-link]').first()).toBeVisible()
         await expect(page.locator('a[data-star-link]').first()).toContainText(expected)
+        // The count slot follows the same disclosure threshold on both
+        // homepages: hidden below 25 stars, visible from 25 on.
+        const count = page.locator('#cta-star .star-count')
+        if (stars >= 25) await expect(count).toBeVisible()
+        else await expect(count).toBeHidden()
       }
-      await expect(page.locator('#cta-star .star-count')).toBeHidden()
-      if (stars >= 25) await expect(page.locator('#cta-star .star-count')).toBeVisible()
       cases++
     } finally { await context.close() }
   }

@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="en" href="https://dsh-desktop.com/en" />
 <link rel="alternate" hreflang="x-default" href="https://dsh-desktop.com/en" />
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-<link rel="stylesheet" href="/assets/style.css?v=44" />
+<link rel="stylesheet" href="/assets/style.css?v=45" />
 <link rel="stylesheet" href="/assets/seo.css?v=13" />
 <script>
   try {
@@ -92,7 +92,7 @@
   <p class="sec-marker">DSH DESKTOP / DEEPSEEK HARNESS</p>
   <h1>DeepSeek Harness as a dependable desktop app.</h1>
   <p class="seo-lead">DSH Desktop is a community-maintained desktop app with out-of-the-box support: bundled runtime, isolated local data, familiar desktop entry points, and a recovery path when something fails.</p>
-  <div class="seo-button-row"><a class="btn btn--primary" href="/en/download">Download DSH Desktop →</a><a class="btn btn--ghost btn--star" href="https://github.com/citrusli2026/dsh-desktop?ref=hero-star" target="_blank" rel="noopener" data-star-link>Star on GitHub<span class="star-count" data-star-count hidden></span></a></div>
+  <div class="seo-button-row"><a class="btn btn--primary" href="/en/download">Download DSH Desktop →</a><a class="btn btn--ghost btn--star" id="cta-star" href="https://github.com/citrusli2026/dsh-desktop?ref=hero-star" target="_blank" rel="noopener" data-star-link>Star on GitHub<span class="star-count" data-star-count hidden></span></a></div>
 
   <figure class="hero__shot seo-hero__shot" id="showcase" aria-labelledby="hero-shot-title">
     <figcaption class="hero__shot-head">
@@ -103,8 +103,8 @@
       <span class="hero__shot-theme">LIGHT / DARK</span>
     </figcaption>
     <div class="hero__shot-frame">
-      <img class="hero__shot-img hero__shot-img--light" src="/assets/shots/app-controls-en-light.png?v=2" alt="DSH Desktop tools panel in light mode" width="2560" height="1720" loading="eager" fetchpriority="high" decoding="async" />
-      <img class="hero__shot-img hero__shot-img--dark" src="/assets/shots/app-controls-en-dark.png?v=2" alt="DSH Desktop tools panel in dark mode" width="2560" height="1720" loading="eager" fetchpriority="high" decoding="async" />
+      <img class="hero__shot-img hero__shot-img--light" src="/assets/shots/app-controls-en-light.png?v=3" alt="DSH Desktop tools panel in light mode" width="2560" height="1720" loading="eager" fetchpriority="high" decoding="async" />
+      <img class="hero__shot-img hero__shot-img--dark" src="/assets/shots/app-controls-en-dark.png?v=3" alt="DSH Desktop tools panel in dark mode" width="2560" height="1720" loading="eager" fetchpriority="high" decoding="async" />
     </div>
   </figure>
 
@@ -140,7 +140,7 @@
     <div class="seo-button-row"><a class="btn btn--primary btn--sm" href="https://github.com/citrusli2026/dsh-desktop/blob/main/docs/cc-connect.md" target="_blank" rel="noopener">Connection guide →</a><a class="btn btn--ghost btn--sm" href="/en/docs/faq#feishu">Connection and credential FAQ →</a></div>
   </section>
 
-  <section aria-labelledby="release-focus-title"><h2 id="release-focus-title">Current release: Harness 0.2.2-alpha.2, a kernel jump and an audited permission boundary</h2><p>The bundled Harness moves to upstream 0.2.2-alpha.2, which resets the shell revision: the manifest pin and 32 kernel peers move together, release-age excludes are re-pinned, and the closure lockfile is regenerated and redeployed with <code>closure satisfied</code>. Both reviewed patches are rebuilt on the new bundles — the account popup fallback and onboarding guard are regenerated against the new source, and the session-trash lifecycle patch passes its upstream review (both edited bundles changed by ~5100 diff lines, every lifecycle anchor still resolves once, session creation moved into the new <code>SessionCommandController</code>, and the delegation now hangs off the byte-identical <code>resolveAgent</code>). Voice input works again: recording uses <code>getUserMedia({ audio })</code>, which the deny-by-default boundary rejected, so microphone audio is now granted while the camera, clipboard reads, notifications, fullscreen and display capture stay denied, and macOS carries the microphone usage string the OS requires before its per-app approval. Every desktop build must still render all 22 packaged extension surfaces on macOS, Windows and both Linux architectures before a release can publish; installation and desktop acceptance on real hardware or VMs remains a maintainer step.</p><a href="/en/changelog">Read the full changelog →</a></section>
+  <section aria-labelledby="release-focus-title"><h2 id="release-focus-title">Current release — Harness 0.3.0-rc.2: a kernel jump, restored automated bumps, and a tighter desktop-tools flyout</h2><p>The bundled Harness moves to upstream 0.3.0-rc.2, which resets the shell revision: the manifest pin and 32 kernel peers move together, <code>@deepseek-ai/cordis</code> follows to 4.2.0 with <code>cordis-plugin-group ~1.2.0</code>, release-age excludes are re-pinned (342 → 316), the closure lockfile is regenerated, and the peer audit reports <code>closure satisfied</code>. The bundled Node runtime moves from 24.21.0 to 24.24.0 to meet the new kernel's engines requirement. The dsh-watch automated bumps pass verification again: the session-trash patch is re-reviewed against 0.3.0-rc.2 — fork children now go through <code>data.fork()</code> + <code>agents.createFromData()</code> instead of <code>agents.create({ sessionId })</code>, so the new handle is tracked by the trash lifecycle; both account-patch anchors still resolve exactly once, and the kernel is registered in <code>REVIEWED_KERNELS</code>. The desktop-tools flyout gets a second tightening and visual pass: the duplicate standalone Feishu row is removed (the quick card's Manage button opens the same manager), the description is clamped to one line, spacing and icons are tightened, and the panel shrinks from 492/505px to 398/395px (zh/en). The status dot now uses the theme's success/warning/error tokens for ready/starting/crashed phases, with a frosted backdrop and transitions that respect reduced motion. Every desktop build must still render all 22 packaged extension surfaces on macOS, Windows and both Linux architectures before a release can publish; installation and desktop acceptance on real hardware or VMs remains a maintainer step.</p><a href="/en/changelog">Read the full changelog →</a></section>
 
   <div id="scope" class="seo-callout"><p><strong>Product boundary:</strong> the shell owns the desktop window, tray, runtime, supervision, recovery, updates, and local entry points. What you see and use is the official Harness WebUI — agents, sessions, tools, models, and plugin behavior all come from Harness itself.</p></div>
 

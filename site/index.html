@@ -47,7 +47,7 @@
 <link rel="alternate" hreflang="x-default" href="https://dsh-desktop.com/en" />
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="/assets/style.css?v=44" />
+<link rel="stylesheet" href="/assets/style.css?v=45" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -178,8 +178,8 @@
           <span class="hero__shot-theme">浅色 / 深色</span>
         </figcaption>
         <div class="hero__shot-frame">
-          <img class="hero__shot-img hero__shot-img--light" src="/assets/shots/app-controls-zh-light.png?v=2" alt="dsh-desktop 扩展控制面板（浅色主题）" width="2560" height="1720" loading="eager" fetchpriority="high" decoding="async" />
-          <img class="hero__shot-img hero__shot-img--dark" src="/assets/shots/app-controls-zh-dark.png?v=2" alt="dsh-desktop 扩展控制面板（深色主题）" width="2560" height="1720" loading="eager" fetchpriority="high" decoding="async" />
+          <img class="hero__shot-img hero__shot-img--light" src="/assets/shots/app-controls-zh-light.png?v=3" alt="dsh-desktop 扩展控制面板（浅色主题）" width="2560" height="1720" loading="eager" fetchpriority="high" decoding="async" />
+          <img class="hero__shot-img hero__shot-img--dark" src="/assets/shots/app-controls-zh-dark.png?v=3" alt="dsh-desktop 扩展控制面板（深色主题）" width="2560" height="1720" loading="eager" fetchpriority="high" decoding="async" />
         </div>
       </figure>
     </div>
@@ -299,10 +299,10 @@
       <article class="latest-card" data-reveal style="--i:5" aria-labelledby="latest-title">
         <div class="latest-card__copy">
           <p class="sec-marker" data-i18n="latest.marker">当前版本重点</p>
-          <h3 id="latest-title" data-i18n="latest.title">Harness 0.2.2-alpha.2：内核跃迁与权限边界复审</h3>
-          <p data-i18n="latest.lead">内置 Harness 升到上游 0.2.2-alpha.2（内核升级使壳修订归零）：manifest pin 与 32 个内核包 peer 同步、发行年龄豁免按新内核重新固定、闭包锁文件重生成后重新部署；两处维护补丁都在新内核上重新落地并登记复核。同时修复了语音输入在桌面端无法录音的问题，并逐项复审了渲染层的权限边界。</p>
+          <h3 id="latest-title" data-i18n="latest.title">Harness 0.3.0-rc.2：内核跃迁、自动升级恢复与更紧凑的桌面工具浮窗</h3>
+          <p data-i18n="latest.lead">内置 Harness 升级到上游 0.3.0-rc.2（内核升级使壳修订归零），随包 Node 运行时同步升到 24.24.0；连续失败的 dsh-watch 自动升级重新通过验证。桌面工具浮窗完成第二轮收紧与视觉优化：去掉重复的飞书入口、说明收为单行、状态点跟随运行阶段配色，面板高度再降约 20%。</p>
         </div>
-        <ul data-i18n="latest.items"><li><b>内核兼容：</b>账号授权弹窗与 onboarding 守卫补丁按新版源码重新生成；会话回收站补丁完成上游复审（两个被改 bundle 的上游 diff 共约 5100 行，所有生命周期锚点仍唯一命中，会话创建拆到新的 <code>SessionCommandController</code>，委托改挂在字节相同的 <code>resolveAgent</code> 上），新内核已登记进已复核清单。</li><li><b>语音输入：</b>录音走 <code>getUserMedia({ audio })</code>，此前被默认拒绝的权限边界按 <code>media</code> 整体拒掉，已发布的麦克风按钮只会报权限错误；现在只放行音频——摄像头永远拒绝——并补上 macOS 的麦克风用途声明，首次录音仍由系统逐应用授权。</li><li><b>权限复审：</b>把内置闭包里所有需要权限的 Web API 逐个核对，只有剪贴板写入与麦克风被已发布界面使用；<code>clipboard-read</code> 的两个调用点分别是 xterm 的能力探测与带内部剪贴板回退的显式粘贴，通知、全屏、指针锁、屏幕捕获等继续拒绝。<a href="/changelog">查看完整更新日志 →</a></li></ul>
+        <ul data-i18n="latest.items"><li><b>内核与运行时：</b>manifest pin 与 32 个 <code>dsh-*</code> peer 同步到 0.3.0-rc.2，<code>@deepseek-ai/cordis</code> 跟随到 4.2.0、<code>cordis-plugin-group</code> 到 <code>~1.2.0</code>；release-age 豁免按 342 → 316 条重钉，闭包锁文件重生成后重新部署，peer 审计 <code>closure satisfied</code>；内置 Node 24.21.0 → 24.24.0，满足新内核的 engines 要求。</li><li><b>自动升级恢复：</b>会话垃圾桶补丁先复核上游 diff 再适配 0.3.0-rc.2：分支创建从 <code>agents.create({ sessionId })</code> 改为 <code>data.fork()</code> + <code>agents.createFromData()</code>，新的子会话句柄同样纳入回收站生命周期；账号补丁的两个锚点仍唯一命中，新内核已登记进 <code>REVIEWED_KERNELS</code>。</li><li><b>桌面工具浮窗：</b>飞书快捷卡片已提供「管理应用」，删去重复的整行入口；标题说明单行截断、间距与图标收紧，面板高度 492/505px → 398/395px（中/英）；状态圆点按 ready/starting/crashed 使用主题成功/警告/错误色，加入毛玻璃与过渡动画，并适配系统减少动态效果设置。<a href="/changelog">查看完整更新日志 →</a></li></ul>
       </article>
     </div>
   </section>

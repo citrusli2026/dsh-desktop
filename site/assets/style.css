@@ -158,6 +158,8 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
@@ -774,11 +776,17 @@ a { color: inherit; }
 
 /* ══ 当前版本重点与支持路径 ══ */
 .latest-card {
+  position: relative; overflow: hidden;
   display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 22px; align-items: start;
   margin-top: 24px; padding: 28px 30px;
   border: 1px solid var(--border-strong); border-radius: var(--r-panel);
   background: linear-gradient(135deg, var(--signal-dim), var(--panel));
   box-shadow: var(--shadow-card);
+}
+.latest-card::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 2px;
+  background: linear-gradient(90deg, var(--signal), transparent 72%);
+  pointer-events: none;
 }
 .latest-card__copy .sec-marker { margin-bottom: 8px; }
 .latest-card h2, .latest-card h3 { margin: 0 0 10px; padding: 0; border: 0; color: var(--text-bluish); font-size: 20px; }
