@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { locatePackagedExecutable } from '../scripts/packaged-locator.mjs'
+import { WELCOME_ACKNOWLEDGED_YAML } from './onboarding.ts'
 
 /**
  * Built-in whale widget (ADR 0044): the vendored, unmodified 0.4.2 package is
@@ -18,7 +19,17 @@ async function launch(options: { whale?: boolean; safeMode?: boolean }) {
   const userData = join(root, 'data')
   await mkdir(home, { recursive: true })
   await mkdir(userData, { recursive: true })
-  await writeFile(join(home, 'settings.yaml'), 'locale:\n  preference: zh\nui-theme:\n  preference: light\n')
+  // Configure the active profile before boot. The legacy settings.yaml import
+  // can remount the UI while it runs; on slow Windows CI that closed the
+  // just-opened Settings dialog. Seed both stores with the same values so the
+  // import is a no-op.
+  await mkdir(join(home, 'profiles', 'web'), { recursive: true })
+  await writeFile(join(home, 'profiles', 'web', 'cordis.patch.yml'), [
+    '- id: locale', '  config:', '    preference: zh',
+    '- id: ui-theme', '  config:', '    preference: light',
+    '- id: ui-settings-general', '  config:', '    welcomeNoticeVersion: "2026-08-13.1"', '',
+  ].join('\n'))
+  await writeFile(join(home, 'settings.yaml'), 'locale:\n  preference: zh\nui-theme:\n  preference: light\n' + WELCOME_ACKNOWLEDGED_YAML)
   await writeFile(join(home, '.dshw-size.json'), JSON.stringify({ scale: 0.6, sound: false }))
   const preferences: Record<string, unknown> = { closeToTrayExplained: true, firstRunGuideDismissed: true, whaleCompanionSize: 220 }
   if (options.whale !== undefined) preferences.whaleWidgetEnabled = options.whale
@@ -55,13 +66,22 @@ test.describe('built-in whale widget', () => {
         { timeout: 30_000 },
       ).toBe('0.6')
       await page.locator('.dshwv-img').click()
-      await expect(page.locator('.dshwv-menu')).toBeVisible()
+      const whaleMenu = page.locator('.dshwv-menu')
+      await expect(whaleMenu).toBeVisible()
       await page.keyboard.press('Escape')
+      // Escape closes the menu by dropping its state class; the element stays
+      // in the DOM with opacity 0, so assert the class rather than visibility.
+      await expect(whaleMenu).not.toHaveClass(/dshwv-menu-open/)
       await page.screenshot({ path: info.outputPath('01-main-whale.png') })
 
       // A Harness dialog must not be blocked by the body-level whale.
-      await page.getByRole('button', { name: /账号菜单|Account menu/ }).click()
-      await page.getByText(/^(设置|Settings)$/, { exact: true }).first().click()
+      const accountMenu = page.getByRole('button', { name: /账号菜单|Account menu/ }).first()
+      await expect(accountMenu).toBeVisible()
+      await accountMenu.click()
+      const settingsEntry = page.getByText(/^(设置|Settings)$/, { exact: true }).first()
+      await expect(settingsEntry).toBeVisible()
+      await settingsEntry.click()
+      await expect(page.getByRole('dialog').first()).toBeVisible()
       await expect(page.locator('.dshwv-root')).toBeHidden()
       await page.keyboard.press('Escape')
 

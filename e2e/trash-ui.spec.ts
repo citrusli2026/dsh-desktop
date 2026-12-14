@@ -55,7 +55,17 @@ const trashTest = test.extend<{ electronApp: ElectronApplication; window: Page; 
       tables: { workspaces: {} },
     }))
     await writeFile(join(dshHome, 'settings.yaml'), 'locale:\n  preference: zh\nui-theme:\n  preference: dark\n' + WELCOME_ACKNOWLEDGED_YAML)
-    await writeFile(join(userData, 'shell-preferences.json'), '{"closeToTrayExplained":true}\n')
+    // Configure the active profile before boot with the same values as the
+    // legacy file, so its asynchronous import is a no-op and cannot remount
+    // the UI and close the Trash dialog while seeded resources are asserted
+    // (observed on Windows CI).
+    await mkdir(join(dshHome, 'profiles', 'web'), { recursive: true })
+    await writeFile(join(dshHome, 'profiles', 'web', 'cordis.patch.yml'), [
+      '- id: locale', '  config:', '    preference: zh',
+      '- id: ui-theme', '  config:', '    preference: dark',
+      '- id: ui-settings-general', '  config:', '    welcomeNoticeVersion: "2026-08-13.1"', '',
+    ].join('\n'))
+    await writeFile(join(userData, 'shell-preferences.json'), '{"closeToTrayExplained":true,"firstRunGuideDismissed":true}\n')
     const executablePath = await locatePackagedExecutable()
     const args = [`--user-data-dir=${userData}`]
     if (process.platform === 'linux') args.push('--no-sandbox')
