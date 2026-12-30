@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T09:22:35.578Z",
+  "generated_at": "2026-12-30T23:53:30.755Z",
   "repo": {
     "full_name": "citrusli2026/dsh-desktop",
     "html_url": "https://github.com/citrusli2026/dsh-desktop",
@@ -7,9 +7,9 @@
     "license": "MIT"
   },
   "stats": {
-    "installer_downloads": 17462,
-    "mac_downloads": 1595,
-    "win_downloads": 12755,
+    "installer_downloads": 17482,
+    "mac_downloads": 1600,
+    "win_downloads": 12770,
     "linux_downloads": 3112,
     "releases": 94
   },
@@ -33,7 +33,7 @@
       {
         "name": "dsh-desktop-0.3.0-rc.2.shell.0-amd64.deb.sha256",
         "size": 107,
-        "downloads": 184,
+        "downloads": 191,
         "url": "https://github.com/citrusli2026/dsh-desktop/releases/download/v0.3.0-rc.2.shell.0/dsh-desktop-0.3.0-rc.2.shell.0-amd64.deb.sha256",
         "kind": "checksum",
         "sha256": "4515d2bdbf598e2c71bc89cfbe6f3eb87c82fe77712e0541b3d4a20a952f463b",
@@ -43,7 +43,7 @@
       {
         "name": "dsh-desktop-0.3.0-rc.2.shell.0-arm64-mac.dmg",
         "size": 318888730,
-        "downloads": 38,
+        "downloads": 43,
         "url": "https://github.com/citrusli2026/dsh-desktop/releases/download/v0.3.0-rc.2.shell.0/dsh-desktop-0.3.0-rc.2.shell.0-arm64-mac.dmg",
         "kind": "installer",
         "sha256": null,
@@ -53,7 +53,7 @@
       {
         "name": "dsh-desktop-0.3.0-rc.2.shell.0-arm64-mac.dmg.sha256",
         "size": 111,
-        "downloads": 162,
+        "downloads": 169,
         "url": "https://github.com/citrusli2026/dsh-desktop/releases/download/v0.3.0-rc.2.shell.0/dsh-desktop-0.3.0-rc.2.shell.0-arm64-mac.dmg.sha256",
         "kind": "checksum",
         "sha256": "609e3af40451cf8bb3bb705ee657ed5b250066e28cf590754cf115dca2b97694",
@@ -73,7 +73,7 @@
       {
         "name": "dsh-desktop-0.3.0-rc.2.shell.0-arm64.deb.sha256",
         "size": 107,
-        "downloads": 173,
+        "downloads": 180,
         "url": "https://github.com/citrusli2026/dsh-desktop/releases/download/v0.3.0-rc.2.shell.0/dsh-desktop-0.3.0-rc.2.shell.0-arm64.deb.sha256",
         "kind": "checksum",
         "sha256": "c1ecd3d1b1b4e6d1bd84e5ba197a345b34a0e7c3935ccae6b51813ba2cadd805",
@@ -83,7 +83,7 @@
       {
         "name": "dsh-desktop-setup-0.3.0-rc.2.shell.0.exe",
         "size": 298540768,
-        "downloads": 1134,
+        "downloads": 1149,
         "url": "https://github.com/citrusli2026/dsh-desktop/releases/download/v0.3.0-rc.2.shell.0/dsh-desktop-setup-0.3.0-rc.2.shell.0.exe",
         "kind": "installer",
         "sha256": null,
@@ -93,7 +93,7 @@
       {
         "name": "dsh-desktop-setup-0.3.0-rc.2.shell.0.exe.sha256",
         "size": 107,
-        "downloads": 275,
+        "downloads": 285,
         "url": "https://github.com/citrusli2026/dsh-desktop/releases/download/v0.3.0-rc.2.shell.0/dsh-desktop-setup-0.3.0-rc.2.shell.0.exe.sha256",
         "kind": "checksum",
         "sha256": "b9e83736245ab34d210bd7f854f304e9021ab6fdaa84d8e1f059aad42e5774d5",
